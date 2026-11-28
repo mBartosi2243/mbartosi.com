@@ -1,0 +1,93 @@
+:root {
+
+
+  --AGrey:#839788;
+  --Ebony:#60695C;
+  --SGreen:#A6D098;
+  --FMoss:#5C7D2F;
+  --SBrown:#646365;
+  --MWhite:#FCFCFC;
+  
+}
+
+body {
+  background-color: var(--MWhite);
+}
+button {
+  font-family: "Courier New";
+  font-size: 18pt;
+  background-color: var(--Ebony);
+  border: hidden;
+}
+
+#img_box {
+  background-color: var(--MWhite);
+}
+#img_box img {
+  width: 30%;
+  vertical-align: top;
+}
+#img_box p {
+  display: block;
+}
+figcaption {
+  font-size: 8pt;
+  color: var(--AGrey);
+}
+
+a:link {
+  color:blue;
+  text-decoration: none;
+}
+a:visited {
+  color:purple;
+  text-decoration: none;
+}
+
+.header {
+  background-color: var(--SGreen);
+  text-align: center;
+  color: black;
+  padding: 0pt;
+  font-family: "Courier New";
+}
+.innertext {
+  background-color: var(--MWhite);
+  color: black;
+  padding: 0pt;
+  margin-top: 0pt;
+  font-family: "Courier New";
+  line-height: 2;
+}
+.container {
+  display: flex;
+  align-items: stretch;
+}
+.main {
+  background-image: url(Images/Bleep logo.png);
+}
+
+.link {
+  background-color: var(--AGrey);
+  text-align: center;
+  display: table-row;
+  font-family: "Courier New";
+  font-size: 24pt;
+  vertical-align: middle;
+}
+.link:hover {
+  color: #777777;
+  background-color: #C3C7C8;
+}
+.menu-bar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-content: center;
+  background-color: var(--AGrey);
+  flex-grow: 3;
+}
+
+.sortingElement {
+  color: var(--FMoss);
+}
