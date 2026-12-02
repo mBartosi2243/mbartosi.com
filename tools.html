@@ -14,6 +14,17 @@
       <button class="link" onclick="location.href='projects.html'">Past Projects</button>
     </div>
   </article>
+  
+  <div style="background-color: var(--AGrey); text-align: center;">
+  <h2>Click-a-Button</h2>
+  <p>Click "count" to increment. Click "load" to reload your count</p>
+  <p id="countDisp" style="font-size: 22pt">You have clicked the button 0 times.</p>
+  <button id="counter" onclick="count('countDisp')">Count</button>
+  <button id="loader" onclick="reloadCounter('countDisp')">Load</button>
+  <button id="saver" onclick="saveCount('countDisp')">Save</button>
+  <button id="deleter" onclick="deleteCount('countDisp')">Delete</button>
+  </div>
+  
   <h1 style="color: red"> Alert: This page is under construction. Since this is a free time project, functionallity and activities will be added with time. Thanks!</h1>
   
 </body>
