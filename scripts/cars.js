@@ -37,6 +37,7 @@ if (!response.ok) {
 
 const catalog = await response.json();
 
+// ensure this line is "export const CARS"
 export const CARS = catalog.makes.flatMap(make =>
     make.models
         .filter(model => model.kind === "car")
