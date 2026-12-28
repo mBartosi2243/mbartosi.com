@@ -37,7 +37,7 @@ if (!response.ok) {
 
 const catalog = await response.json();
 
-const CARS = catalog.makes.flatMap(make =>
+export const CARS = catalog.makes.flatMap(make =>
     make.models
         .filter(model => model.kind === "car")
         .map(model => ({ ...model, brand: make.name }))
