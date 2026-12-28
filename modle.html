@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="images/favicon.ico">
+  <title>mBartosi Modle</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="./scripts/modle.js"></script>
+    <title>Modle</title>
+</head>
+<body>
+
+  <h2 style="color: red;">Alert: This page is a work in progress. The finished product will be a Wordle inspired car model guessing game.</h2>
+
+  <article class="container" style="flex-direction:row;">
+    <div class="menu-bar">
+      <button class="link"  
+       onclick="location.href='tools.html'">return</button>
+    </div>
+    <div class="header" style="flex-grow:20;font-size:30pt;">
+      Modle
+    </div>
+  </article>
+
+    <div id="game-board">
+    <button id="randomCar">getRandomCar</button>
+    <div id="dp"></div>
+    
+    <form id="guessForm">
+      <input type="text" id="guessBox" name="guess"><br>
+    </form>
+    
+    <div id="result"></div>
+    </div>
+    
+    
+    <script
+src="https://code.jquery.com/jquery-3.6.0.min.js"
+integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
+crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+<footer><a style="background-color:lightgray;" href="https://vehiclesdb.com">Vehicle data by VehiclesDB</a></footer>
+</body>
+</html>
