@@ -41,6 +41,7 @@ const catalog = await response.json();
 export const CARS = catalog.makes.flatMap(make =>
     make.models
         .filter(model => model.kind === "car" &&        
-                modle.popularity_decile !== null)
+                model.popularity_decile !== null &&
+                model.popularity_decile <= 4)
         .map(model => ({ ...model, brand: make.name }))
 );

@@ -12,8 +12,6 @@
 </head>
 <body>
 
-  <h2 style="color: red;">Alert: This page is a work in progress. The finished product will be a Wordle inspired car model guessing game.</h2>
-
   <article class="container" style="flex-direction:row;">
     <div class="menu-bar">
       <button class="link"  
@@ -24,13 +22,13 @@
     </div>
   </article>
 
-    <div id="game-board" style="text-align:center;">
-    <button id="randomCar">getRandomCar</button>
-    <div id="dp"></div>
     
+  <div id="game-board" style="text-align:center;">
+    <p>Begin with no clues, guess the car. More clues arrive as you answer. Currently, functionality is present, but this page has more work to be done before it is refined.</p>
     <form id="guessForm">
       <input type="text" id="guessBox" name="guess"><br>
     </form>
+    <div id="result"></div>
   
     <div id="bodyTypeBox">
       <p id="bodyLine">Body Type: </p>
@@ -44,11 +42,9 @@
     </div>
     
     <div id="imageBox">
-    <img id="carImage" alt="Image unavailable. Sorry!"></img>
+    <img id="carImage" alt="Image unavailable. Sorry!" width="800" height="600"></img>
     </div>
-    
-    <div id="result"></div>
-    </div>
+  </div>
     
     
     <script
@@ -57,6 +53,6 @@ integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
 crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
-<footer><a style="background-color:lightgray;" href="https://vehiclesdb.com">Vehicle data by VehiclesDB</a></footer>
+<footer style="background-color:var(--AGrey);"><a href="https://vehiclesdb.com">Vehicle data by VehiclesDB</a>, images provided by Wikipedia.</footer>
 </body>
 </html>
