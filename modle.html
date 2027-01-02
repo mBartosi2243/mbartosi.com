@@ -22,36 +22,43 @@
     </div>
   </article>
 
-    
-  <div id="game-board" style="text-align:center;">
-    <p>Begin with no clues, guess the car. More clues arrive as you answer. Currently, functionality is present, but this page has more work to be done before it is refined.</p>
-    <form id="guessForm">
-      <input type="text" id="guessBox" name="guess"><br>
-    </form>
-    <div id="result"></div>
-  
-    <div id="bodyTypeBox">
-      <p id="bodyLine">Body Type: </p>
+  <article id="game-div" class="container" style="flex-direction:row;">
+    <div id="options-bar" style="width: 20%">
+      <p>Nationality</p>
+      <button id="american-button">American</button>
+      <button id="european-button">European</button>
+      <button id="asian-button">Asian</button>
+      <button id="international-button">International</button>
+      
+      <p>Difficulty</p>
+      <button id="easy-button">Easy</button>
+      <button id="medium-button">Medium</button>
+      <button id="hard-button">hard</button>
+      <p id="change-notice"></p>
     </div>
-    <div id="makeBox">
-      <p id="makeLine">Make: </p>
-    </div>
-    <div id="popularityBox">
-      <p id="popLine">Popularity (1-10): </p>
-      <p style="font-size: 8pt;">Note: popularity is based on the number of registrations internationally. 1 is the most popular, 10 is the least.</p>
-    </div>
+    <div id="game-board" style="text-align:center;">
+      <p>Begin with no clues, guess the car. More clues arrive as you answer. Currently, functionality is present, but this page has more work to be done before it is refined.</p>
+      <form id="guessForm">
+        <input type="text" id="guessBox" name="guess"><br>
+      </form>
+      <div id="result"></div>
     
-    <div id="imageBox">
-    <img id="carImage" alt="Image unavailable. Sorry!" width="800" height="600"></img>
+      <div id="bodyTypeBox">
+        <p id="bodyLine">Body Type: </p>
+      </div>
+      <div id="makeBox">
+        <p id="makeLine">Make: </p>
+      </div>
+      <div id="popularityBox">
+        <p id="popLine">Popularity (1-10): </p>
+        <p style="font-size: 8pt;">Note: popularity is based on the number of registrations internationally. 1 is the most popular, 10 is the least.</p>
+      </div>
+      
+      <div id="imageBox">
+      <img id="carImage" alt="Image unavailable. Sorry!" width="800" height="600"></img>
+      </div>
     </div>
-  </div>
-    
-    
-    <script
-src="https://code.jquery.com/jquery-3.6.0.min.js"
-integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
-crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+  </article>
 
 <footer style="background-color:var(--AGrey);"><a href="https://vehiclesdb.com">Vehicle data by VehiclesDB</a>, images provided by Wikipedia.</footer>
 </body>

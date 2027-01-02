@@ -1,24 +1,53 @@
+/* imports */
 import { CARS } from "./cars.js";
 
+/* constants */
 const NUMBER_OF_GUESSES = 5;
+const CHANGE_NOTICE = "changes will take place at the end of this game.";
+const AMERICAN = 1;
+const EUROPEAN = 2;
+const ASIAN = 3;
+const INTERNATIONAL = 4;
+const EASY = 1;
+const MEDIUM = 2;
+const HARD = 3;
+const americanBrands = ["Buick", "Cadillac", "Chevrolet", "GMC", "Chrysler", "Dodge", "Jeep", "Ram", "Ford", "Lincoln", "Lucid", "Rivian", "Tesla"];
+const europeanBrands = ["Mini", "Fiat", "Seat", "Opel", "Vauxhall", "Volvo", "Dacia", "Citroen", "Peugeot", "Audi", "Mercedes", "BMW", "Renault", "Volkswagen"];
+const asianBrands = ["Toyota", "Hyundai", "Honda", "BYD", "Kia", "Nissan", "Mazda", "Tata", "Subaru" ,"Mitsubishi" ,"Lexus", "Proton", "Greely", "SsangYong", "Chery"];
+
+/* globals */
 let guessesRemaining = NUMBER_OF_GUESSES;
 let car;
+let nationality;
+let difficulty;
 
+/* execution */
+gameInit();
+/* functions */
 
 // initialize game board
 function gameInit() {
-    getRandomCar("dp");
+    getRandomCar();
     guessesRemaining = NUMBER_OF_GUESSES;
     document.getElementById("bodyLine").innerHTML = `Body Type: `;
     document.getElementById("makeLine").innerHTML = `Make: `;
     document.getElementById("popLine").innerHTML = `Popularity: `;
     document.getElementById("carImage").src = "images/modleBlank.png";
+    if (!difficulty) {
+        setDifficulty(EASY, "easy-button");
+    }
+    if (!nationality) {
+        setNationality(INTERNATIONAL, "international-button");
+    }
+    document.getElementById("change-notice").innerHTML = "";
 } // gameInit
 
 
 // pick car from database
-function getRandomCar(id) {
-    car = CARS[Math.floor(Math.random() * CARS.length)];
+function getRandomCar() {
+    do {
+        car = CARS[Math.floor(Math.random() * CARS.length)];
+    } while (!car);
 } // getRandomCar
 
 // search wikipedia for car image
@@ -47,6 +76,44 @@ async function showImage(car) {
     }
 } // showImage
 
+// nationality button logic
+function setNationality(nat, id) {
+    if (nationality && nationality != nat) document.getElementById("change-notice").innerHTML = CHANGE_NOTICE;
+    nationality = nat;
+    document.getElementById("european-button").style = "";
+    document.getElementById("asian-button").style = "";
+    document.getElementById("international-button").style = "";
+    document.getElementById("american-button").style = "";
+    document.getElementById(id).style = 
+            `color:#777777;background-color: #C3C7C8;`;
+} // set nationality
+
+// difficulty button logic
+function setDifficulty(diff, id) {
+    if (difficulty && difficulty != diff) document.getElementById("change-notice").innerHTML = CHANGE_NOTICE;
+    difficulty = diff;
+     document.getElementById("easy-button").style = "";
+    document.getElementById("medium-button").style = "";
+    document.getElementById("hard-button").style = "";
+    document.getElementById(id).style = 
+            `color:#777777;background-color: #C3C7C8;`;
+} // set difficulty
+
+// assign button functions
+document.getElementById("american-button").addEventListener('click', () => setNationality(AMERICAN, "american-button"));
+
+document.getElementById("european-button").addEventListener('click', () => setNationality(EUROPEAN, "european-button"));
+
+document.getElementById("asian-button").addEventListener('click', () => setNationality(ASIAN, "asian-button"));
+
+document.getElementById("international-button").addEventListener('click', () => setNationality(INTERNATIONAL, "international-button"));
+
+document.getElementById("easy-button").addEventListener('click', () => setDifficulty(EASY, "easy-button"));
+
+document.getElementById("medium-button").addEventListener('click', () => setDifficulty(MEDIUM, "medium-button"));
+
+document.getElementById("hard-button").addEventListener('click', () => setDifficulty(HARD, "hard-button"));
+
 // submission logic
 document.getElementById("guessForm").addEventListener('submit', (event) => {
     event.preventDefault();
@@ -58,7 +125,6 @@ document.getElementById("guessForm").addEventListener('submit', (event) => {
     
     const input = document.getElementById("guessBox");
     const guess = input.value.toLowerCase();
-    console.log(guess);
     let res = false;
     if (guess == answer.toLowerCase()) res = true;
     else if (guess == car.name.toLowerCase()) res = true;
@@ -97,6 +163,7 @@ document.getElementById("guessForm").addEventListener('submit', (event) => {
     }
 }); // addEventListener
 
+// prompt player if they want to play the game again
 function playAgain(res) {
     let txt = res ? `Correct! Play again?` : `Sorry, it was a ${car.brand} ${car.name}. play again?`;
     if (confirm(txt)) {
@@ -105,5 +172,4 @@ function playAgain(res) {
         alert(`Thanks for playing!`);
         document.location.href = "tools.html";
     }
-}
-gameInit();
+} //playAgain
